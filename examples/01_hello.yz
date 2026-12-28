@@ -1,0 +1,7 @@
+~~ Your first YupZ0 program. Lines starting with ~~ are notes for humans.
+say "Hello from YupZ0!"
+
+pin name = "YupZ0"          ~~ pin = a name that never changes
+box level = 1               ~~ box = a name you can change
+level += 1
+say "{name} is on level {level}"

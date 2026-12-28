@@ -1,0 +1,7 @@
+~~ Count 1 to 20, but say Fizz for 3s, Buzz for 5s, FizzBuzz for both.
+each i over 1..=20 [
+    when i % 15 == 0 [ say "FizzBuzz" ]
+    or when i % 3 == 0 [ say "Fizz" ]
+    or when i % 5 == 0 [ say "Buzz" ]
+    otherwise [ say i ]
+]

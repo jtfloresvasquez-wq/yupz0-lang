@@ -1,0 +1,11 @@
+~~ Grow a list with push, then sum it: list growth + reading speed.
+pin n = arg(1)
+pin xs = list(0, 0)
+each i over 0..<n [
+    push(xs, i * 7 % 1000)
+]
+box total = 0
+each x in xs [
+    total += x
+]
+say "sum of {size(xs)} values: {total}"

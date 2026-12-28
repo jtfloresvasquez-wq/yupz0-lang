@@ -1,0 +1,12 @@
+~~ Zones: memory made inside a zone is freed the moment the zone ends.
+~~ No garbage collector and no manual free() calls.
+box biggest = 0
+each round over 0..<1000 [
+    zone [
+        pin scratch = list(10000, 0)        ~~ 80 KB, gone at the end of the zone
+        each i over 0..<size(scratch) [ scratch@i = (i * round) % 977 ]
+        each v in scratch [ biggest = max(biggest, v) ]
+    ]
+]
+say "biggest value seen:", biggest
+say "this made about 80 MB of lists over time but never held more than 80 KB"

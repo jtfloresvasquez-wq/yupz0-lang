@@ -1,0 +1,17 @@
+~~ Longest Collatz chain below n: integer math and branches.
+pin n = arg(1)
+box best = 0
+box best_start = 0
+each start over 1..<n [
+    box x = start
+    box steps = 0
+    spin x != 1 [
+        when x % 2 == 0 [ x = x / 2 ] otherwise [ x = 3 * x + 1 ]
+        steps += 1
+    ]
+    when steps > best [
+        best = steps
+        best_start = start
+    ]
+]
+say "longest chain below {n}: starts at {best_start}, {best} steps"

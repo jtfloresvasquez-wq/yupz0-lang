@@ -1,0 +1,16 @@
+~~ Lists hold many values of one type. Use @ to reach a spot (starting at 0).
+pin scores = {90, 72, 85, 100}
+say scores, "has", size(scores), "scores"
+say "first:", scores@0, "last:", scores@(size(scores) - 1)
+
+push(scores, 64)              ~~ add to the end
+scores@1 = 75                 ~~ change a spot
+
+box total = 0
+each s in scores [ total += s ]
+say "average:", num(total) / num(size(scores))
+
+~~ list(count, start) makes a list of 'count' copies of 'start'
+pin board = list(5, no)
+board@2 = yes
+say board

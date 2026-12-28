@@ -1,0 +1,6 @@
+~~ YupZ0 checks list positions while it runs, so a bad index stops the
+~~ program with a clear message instead of silently reading garbage.
+~~ (Build with --fast to remove the checks once your program is tested.)
+pin xs = {1, 2, 3}
+say "about to read spot 5 of a 3-item list..."
+say xs@5

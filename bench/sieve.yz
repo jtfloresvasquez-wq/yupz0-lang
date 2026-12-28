@@ -1,0 +1,13 @@
+~~ Sieve of Eratosthenes: counts primes below n. Measures list + loop speed.
+pin n = arg(1)
+pin composite = list(n, no)
+box count = 0
+each i over 2..<n [
+    when not composite@i [
+        count += 1
+        each j over i * i..<n by i [
+            composite@j = yes
+        ]
+    ]
+]
+say "primes below {n}: {count}"

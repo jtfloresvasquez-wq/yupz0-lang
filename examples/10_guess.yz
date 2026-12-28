@@ -1,0 +1,15 @@
+~~ A guessing game: random numbers and keyboard input.
+~~ Run it:  yz examples\10_guess.yz --run
+pin secret = random(1, 100)
+say "I picked a number from 1 to 100."
+box tries = 0
+spin [
+    pin guess = int(ask("Your guess: "))
+    tries += 1
+    when guess < secret [ say "Higher." ]
+    or when guess > secret [ say "Lower." ]
+    otherwise [
+        say "Got it in {tries} tries!"
+        quit
+    ]
+]

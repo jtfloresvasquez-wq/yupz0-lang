@@ -1,0 +1,8 @@
+~~ Recursive Fibonacci: measures function-call speed.
+job fib(n: int) -> int [
+    when n < 2 [ give n ]
+    give fib(n - 1) + fib(n - 2)
+]
+
+pin n = arg(1)
+say "fib({n}) = {fib(n)}"

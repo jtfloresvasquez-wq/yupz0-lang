@@ -1,0 +1,30 @@
+~~ Text: join it with +, put values in {holes}, compare it, measure it.
+pin first = "Yup"
+pin last = "Z0"
+pin full = first + last
+say full
+say size(full)                     ~~ how many letters
+
+pin age = 3
+pin line = "{full} is {age} days old and {num(age) / 2.0} weeks-ish"
+say line
+
+~~ text(...) turns a number into text, int(...) and num(...) turn it back
+pin t = text(42) + "!"
+say t
+say int("123") + 1
+say num("2.5") * 2.0
+
+when full == "YupZ0" [ say "names match" ] otherwise [ say "names differ" ]
+when "apple" < "banana" [ say "apple comes first" ]
+
+~~ build text up in a loop
+box stars = ""
+each i over 0..<5 [ stars += "*" ]
+say stars
+
+~~ text made inside a zone is freed when the zone ends
+zone [
+    pin temp = "scratch " + text(99)
+    say temp
+]

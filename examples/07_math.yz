@@ -1,0 +1,13 @@
+~~ int is a whole number, num is a decimal number. YupZ0 never mixes them by accident.
+pin r = 2.5
+pin area = 3.14159 * r * r
+say "circle area:", area
+
+pin people = 7
+pin pizzas = 3
+say "slices each (int):", pizzas * 8 / people
+say "slices each (num):", num(pizzas * 8) / num(people)
+
+say "sqrt(2) =", sqrt(2)
+say "biggest of 4 and 9:", max(4, 9), "smallest:", min(4.5, 1.25)
+say "distance:", abs(-12), "rounded down:", int(9.99)

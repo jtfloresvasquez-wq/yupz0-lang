@@ -1,0 +1,22 @@
+~~ Three kinds of loops.
+~~ 1) each ... over: count through numbers.  ..< stops before the end, ..= includes it
+each i over 0..<3 [ say "up", i ]
+each i over 10..=0 by -5 [ say "down", i ]
+
+~~ 2) spin with a condition: repeat while it is yes
+box n = 27
+box steps = 0
+spin n != 1 [
+    when n % 2 == 0 [ n = n / 2 ] otherwise [ n = 3 * n + 1 ]
+    steps += 1
+]
+say "27 reaches 1 after {steps} steps"
+
+~~ 3) spin with no condition: repeat until quit. next skips to the next round
+box k = 0
+spin [
+    k += 1
+    when k > 6 [ quit ]
+    when k % 2 == 0 [ next ]
+    say "odd:", k
+]

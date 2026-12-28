@@ -1,0 +1,21 @@
+~~ Mandelbrot set: counts grid points inside the set. Floating point speed.
+pin side = arg(1)
+pin limit = 200
+box inside = 0
+each py over 0..<side [
+    pin ci = num(py) * 2.0 / num(side) - 1.0
+    each px over 0..<side [
+        pin cr = num(px) * 3.0 / num(side) - 2.0
+        box zr = 0.0
+        box zi = 0.0
+        box k = 0
+        spin k < limit and zr * zr + zi * zi <= 4.0 [
+            pin t = zr * zr - zi * zi + cr
+            zi = 2.0 * zr * zi + ci
+            zr = t
+            k += 1
+        ]
+        when k == limit [ inside += 1 ]
+    ]
+]
+say "points inside on a {side}x{side} grid: {inside}"

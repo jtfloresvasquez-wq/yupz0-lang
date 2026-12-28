@@ -1,0 +1,20 @@
+~~ A job is a reusable piece of code. It takes values and can give one back.
+job square(x: int) -> int [
+    give x * x
+]
+
+job add(a: int, b: int) -> int [
+    give a + b
+]
+
+job greet(who: text) [
+    say "yo, {who}"
+]
+
+greet("world")
+say square(9)
+
+~~ The pipe |> feeds the value on the left into the job on the right.
+~~ These two lines do the same thing:
+say add(square(3), 1)
+say 3 |> square |> add(1)
